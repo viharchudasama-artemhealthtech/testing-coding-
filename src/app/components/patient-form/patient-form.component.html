@@ -1,0 +1,82 @@
+<section class="form-card">
+  <header class="form-header">
+    <h2>{{ model.id ? 'Edit Patient' : 'Add New Patient' }}</h2>
+    <p class="form-subtitle">Fill in the details below to maintain patient records</p>
+  </header>
+
+  <form
+    class="patient-form"
+    #patientForm="ngForm"
+    (submit)="onSubmit(patientForm); $event.preventDefault()"
+  >
+    <div class="form-group">
+      <label for="name">Full Name</label>
+      <div class="input-wrapper" [class.invalid]="name.invalid && name.touched">
+        <span class="input-icon">👤</span>
+        <input
+          id="name"
+          type="text"
+          placeholder="e.g. John Doe"
+          [(ngModel)]="model.name"
+          name="name"
+          #name="ngModel"
+          required
+        />
+      </div>
+      <div class="error-msg" *ngIf="name.invalid && name.touched">Name is required</div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="age">Age</label>
+        <div class="input-wrapper" [class.invalid]="age.invalid && age.touched">
+          <input
+            id="age"
+            type="number"
+            placeholder="Age"
+            [(ngModel)]="model.age"
+            name="age"
+            #age="ngModel"
+            required
+            min="0"
+          />
+        </div>
+        <div class="error-msg" *ngIf="age.invalid && age.touched">
+          <span *ngIf="age.errors?.['required']">Age is required</span>
+          <span *ngIf="age.errors?.['min']">Age cannot be negative</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <div class="input-wrapper" [class.invalid]="phone.invalid && phone.touched">
+          <span class="input-icon">📞</span>
+          <input
+            id="phone"
+            type="text"
+            placeholder="e.g. 1234567890"
+            [(ngModel)]="model.phone"
+            name="phone"
+            #phone="ngModel"
+            required
+            pattern="[0-9]*"
+            inputmode="numeric"
+          />
+        </div>
+        <div class="error-msg" *ngIf="phone.invalid && phone.touched">
+          <span *ngIf="phone.errors?.['required']">Phone is required</span>
+          <span *ngIf="phone.errors?.['pattern']">Only numbers allowed</span>
+        </div>
+      </div>
+    </div>
+
+    <button
+      type="submit"
+      class="submit-btn"
+      [class.update]="model.id"
+      [disabled]="patientForm.invalid"
+    >
+      {{ model.id ? 'Update Patient Record' : 'Save Patient Information' }}
+    </button>
+  </form>
+</section>

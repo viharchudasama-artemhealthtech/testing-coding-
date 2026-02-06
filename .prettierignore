@@ -1,0 +1,18 @@
+# artifacts
+dist/
+coverage/
+
+# dependencies
+node_modules/
+
+# package managers
+package-lock.json
+
+# ide
+.vscode/
+.idea/
+
+# temporary files
+.tmp/
+.temp/
+.cache/

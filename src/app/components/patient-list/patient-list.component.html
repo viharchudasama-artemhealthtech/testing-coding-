@@ -1,0 +1,51 @@
+<div class="table-card">
+  <div class="table-header">
+    <div class="header-text">
+      <h3>Registered Patients</h3>
+      <p class="subtitle">View and manage clinical patient records</p>
+    </div>
+    <span class="count-badge">{{ patients.length }} Total</span>
+  </div>
+
+  <div class="empty-state" *ngIf="patients.length === 0">
+    <span class="empty-icon">📂</span>
+    <p>No patients registered yet.</p>
+  </div>
+
+  <div class="table-responsive" *ngIf="patients.length > 0">
+    <table class="patient-table">
+      <thead>
+        <tr>
+          <th>Patient Details</th>
+          <th>Age</th>
+          <th>Contact</th>
+          <th class="actions-header">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of patients">
+          <td>
+            <div class="patient-info">
+              <div class="avatar-mini">{{ p.name.charAt(0).toUpperCase() }}</div>
+              <span class="name">{{ p.name }}</span>
+            </div>
+          </td>
+          <td>
+            <span class="age-tag" [class.negative]="p.age < 0">{{ p.age }}y</span>
+          </td>
+          <td>
+            <span class="phone-text">{{ p.phone }}</span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-icon edit" (click)="onEdit(p)" title="Edit Patient">✏️</button>
+              <button class="btn-icon delete" (click)="onDelete(p.id)" title="Delete Patient">
+                🗑️
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
